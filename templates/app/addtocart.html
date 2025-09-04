@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://source.unsplash.com/1600x900/?nonvegetarian-food') no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+        }
+        .body{
+    /* background-image: linear-gradient(to bottom right, red, yellow); */
+    background-color: snow;
+    filter: drop-shadow(5px 5px 5px black);
+    height: 100vh;
+    width: 100%;
+    z-index: 1;
+    }
+    .body::before{
+    display: block;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(255, 180, 5);
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0.5;
+    clip-path: ellipse(92% 88% at 130% 54%);
+    }
+        .navbar {
+            background-color: rgba(229, 35, 35, 0.9);
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            position: relative;
+        }
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: white;
+            transition: width 0.3s ease;
+            -webkit-transition: width 0.3s ease;
+        }
+        .navbar a:hover::after {
+            width: 100%;
+            left: 0;
+            background: white;
+        }
+        .cart-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 500px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .cart-item p {
+            margin: 0;
+        }
+        .total-price {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .order-button {
+            padding: 10px 20px;
+            background-color:  rgba(229, 35, 35, 0.9);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .order-button:hover {
+            background-color: rgba(229, 35, 35, 0.9) ;
+        }
+    </style>
+</head>
+<body>
+<div class="body">
+
+    <div class="navbar">
+        <a href="{% url 'nonveg' %}">Back to Menu</a>
+    </div>
+
+    <div class="cart-container">
+        <h3>Your Cart</h3>
+        <div id="cartItems">
+            <!-- Cart items will be displayed here -->
+        </div>
+        <p class="total-price" id="totalPrice">Total: $0</p>
+        <button class="order-button" onclick="placeOrder()">Place Order</button>
+    </div>
+</div>
+    
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsDiv = document.getElementById('cartItems');
+            const totalPriceDiv = document.getElementById('totalPrice');
+            let totalPrice = 0;
+
+            cartItemsDiv.innerHTML = '';
+            cart.forEach(item => {
+                const itemPrice = parseFloat(item.price.replace('$', ''));
+                totalPrice += itemPrice;
+
+                cartItemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <p>${item.name} (${item.quantity})</p>
+                        <p>${item.price}</p>
+                    </div>
+                `;
+            });
+
+            totalPriceDiv.innerText = `Total: $${totalPrice.toFixed(2)}`;
+        }
+
+        function placeOrder() {
+            alert('Order placed successfully!');
+            localStorage.removeItem('cart');
+            loadCart();
+        }
+
+        window.onload = loadCart;
+    </script>
+
+</body>
+</html>

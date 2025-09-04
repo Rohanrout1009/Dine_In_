@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drinks Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://source.unsplash.com/1600x900/?nonvegetarian-food') no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+        }
+        .body{
+    /* background-image: linear-gradient(to bottom right, red, yellow); */
+    background-color: snow;
+    filter: drop-shadow(5px 5px 5px black);
+    height: 100vh;
+    width: 100%;
+    z-index: 1;
+    }
+    .body::before{
+    display: block;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(255, 180, 5);
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0.5;
+    clip-path: ellipse(92% 88% at 130% 54%);
+}
+        .navbar {
+            backdrop-filter: blur(10px);
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            position: relative;
+        }
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: white;
+            transition: width 0.3s ease;
+            -webkit-transition: width 0.3s ease;
+        }
+        .navbar a:hover::after {
+            width: 100%;
+            left: 0;
+            background: white;
+        }
+        .search-bar {
+            margin: 10px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .food-card {
+            background: white;
+            width: 250px;
+            margin: 15px;
+            padding: 15px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .food-card:hover {
+            transform: scale(1.05);
+        }
+        .food-card img {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+        }
+        .food-card h3 {
+            margin: 10px 0;
+        }
+        .food-card p {
+            color: #666;
+            font-size: 14px;
+        }
+        .food-card .price {
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .modal img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .modal h3 {
+            margin: 10px 0;
+        }
+        .modal select {
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .modal button {
+            padding: 10px 20px;
+            background-color: rgba(229, 35, 35, 0.9);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .modal button:hover {
+            background-color:rgba(229, 35, 35, 0.9);
+        }
+        @media (max-width: 600px) {
+            .navbar a {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+            .food-card {
+                width: 90%;
+                margin: 10px;
+            }
+            .food-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="body">
+
+        <div class="navbar">
+
+            <a href="#" onclick="showMenu('Drinks')">Drinks🥂</a>
+            {% comment %} <a href="#" onclick="showMenu('maincourse')">Veg Main Course</a> {% endcomment %}
+            {% comment %} <a href="#" onclick="showMenu('bread')">Bread</a> {% endcomment %}
+        {% comment %} <a href="#" onclick="showMenu('rice')">Rice</a> {% endcomment %}
+        <a href="{% url 'addtocart' %}">View Cart</a>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" onkeyup="searchMenu()" placeholder="Search for food.">
+    </div>
+    
+    
+    <div id="menu" class="menu-container">
+        <!-- Food items will be displayed here -->
+    </div>
+    
+    <div id="foodModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="Food Image">
+            <h3 id="modalName"></h3>
+            <select id="quantitySelect">
+                <!-- Options will be dynamically added here -->
+            </select>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+    <script>
+        const menuItems = {
+            Drinks: [
+                { name: "Masala Coldrinks", image: "https://i.ytimg.com/vi/d5HzvRjvR7E/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBMBo3I0USuHat3TA14mTRFX91J9g", desc: "Made with cubes of paneer & veggies marinated with yogurt and spices.", priceHalf: "$5", priceFull: "$9" },
+                { name: "Mango Lassi", image: "https://www.spiceupthecurry.com/wp-content/uploads/2013/04/mango-lassi-recipe-1-1-480x270.jpg", desc: "Made with cubes of paneer & veggies marinated with yogurt and spices.", priceHalf: "$5", priceFull: "$9" },
+                { name: "Mint Mojito", image: "https://barschool.b-cdn.net/wp-content/uploads/2020/07/beautiful-mojito.jpg", desc: "Made with cubes of paneer & veggies marinated with yogurt and spices.", priceHalf: "$5", priceFull: "$9" },
+                { name: "Pineapple Juice", image: "https://media.istockphoto.com/id/1158164118/photo/sliced-pineapple-kept-on-a-wooden-table-besides-a-glass-filled-with-pineapple-juice-and-a.jpg?s=612x612&w=0&k=20&c=RwX5-xBjOU5SP8pQCH_GUQtxp2qONEw6KhJaJci7DTo=", desc: "Made with cubes of paneer & veggies marinated with yogurt and spices.", priceHalf: "$5", priceFull: "$9" },
+                { name: "Strawberry Shake", image: "https://t3.ftcdn.net/jpg/10/50/79/08/360_F_1050790883_zKVu5jJYIga30Osu2SwgRGzIdCDB2TTh.jpg", desc: "Made with cubes of paneer & veggies marinated with yogurt and spices.", priceHalf: "$5", priceFull: "$9" },
+                { name: "Watermelon Juice", image: "https://media.istockphoto.com/id/471973052/photo/watermelon-juice.jpg?s=612x612&w=0&k=20&c=VPOJq8lUXln7YDWz1o_8HA4GJKzbuKd7FQj93OFcdx8=", desc: "Made with cubes of paneer & veggies marinated with yogurt and spices.", priceHalf: "$5", priceFull: "$9" }
+            ]
+            
+            
+        };
+
+        function showMenu(category) {
+            const menuDiv = document.getElementById("menu");
+            menuDiv.innerHTML = ""; // Clear previous items
+
+            menuItems[category].forEach(item => {
+                if (category === 'bread') {
+                    menuDiv.innerHTML += `
+                        <div class="food-card" onclick="showModal('${category}', '${item.name}', '${item.image}', '${item.price}')">
+                            <img src="${item.image}" alt="${item.name}">
+                            <h3>${item.name}</h3>
+                            <p>${item.desc}</p>
+                            <p class="price">Price: ${item.price}</p>
+                        </div>
+                    `;
+                } else {
+                    menuDiv.innerHTML += `
+                        <div class="food-card" onclick="showModal('${category}', '${item.name}', '${item.image}', '${item.priceHalf}', '${item.priceFull}')">
+                            <img src="${item.image}" alt="${item.name}">
+                            <h3>${item.name}</h3>
+                            <p>${item.desc}</p>
+                            <p class="price">Half: ${item.priceHalf} | Full: ${item.priceFull}</p>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function searchMenu() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const foodCards = document.querySelectorAll('.food-card');
+
+            foodCards.forEach(card => {
+                const foodName = card.querySelector('h3').innerText.toLowerCase();
+                if (foodName.includes(input)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function showModal(category, name, image, priceHalf, priceFull) {
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalImage').src = image;
+
+            const quantitySelect = document.getElementById('quantitySelect');
+            quantitySelect.innerHTML = ''; // Clear previous options
+
+            if (category === 'bread') {
+                quantitySelect.innerHTML = `
+                    <option value="1">1 Piece</option>
+                    <option value="2">2 Pieces</option>
+                    <option value="3">3 Pieces</option>
+                `;
+            } else {
+                quantitySelect.innerHTML = `
+                    <option value="half">Half - ${priceHalf}</option>
+                    <option value="full">Full - ${priceFull}</option>
+                `;
+            }
+
+            document.getElementById('foodModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('foodModal').style.display = 'none';
+        }
+
+        function addToCart() {
+            const name = document.getElementById('modalName').innerText;
+            const quantity = document.getElementById('quantitySelect').value;
+            const price = quantity === 'half' ? document.querySelector('#quantitySelect option[value="half"]').innerText.split('- ')[1] : document.querySelector('#quantitySelect option[value="full"]').innerText.split('- ')[1];
+            const cartItem = { name, quantity, price };
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(cartItem);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            alert(`${name} (${quantity}) added to cart!`);
+            closeModal();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The great haven</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.body{
+    /* background-image: linear-gradient(to bottom right, red, yellow); */
+    background-color: snow;
+    filter: drop-shadow(5px 5px 5px black);
+    height: 100vh;
+    width: 100%;
+    z-index: 1;
+}
+.body::before{
+    display: block;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(255, 180, 5);
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0.5;
+    clip-path: ellipse(92% 88% at 130% 54%);
+}
+.main{
+    height: 100%;
+    width: 100%;
+}
+nav{
+    display: flex;
+    height: 10%;
+    width: 100%;
+
+    /* justify-content: space-between; */
+    /* align-items: center; */
+    /* padding: 10px 20px; */
+    /* background: transparent; */
+    backdrop-filter: blur(10px);
+    z-index: 1;
+
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+nav>.logo{
+    width: 20%;
+    height: 50px;
+    margin: 5px 5px 5px 5px;
+    /* background-color: green; */
+}
+nav>.logo>img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+nav>.list{
+    width:70%;
+    height: 50px;
+    margin: 5px 5px 5px 5px;
+    /* background-color: blue; */
+}
+nav>.list>ul{
+    display: flex;
+    color: black;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+nav>.list>ul>li{
+    /* display: block; */
+    list-style: none;
+    color: rgb(0, 0, 0);
+    
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav>.add_to_cart{
+    width: 10%;
+    height: 50px;
+    margin: 5px 5px 5px 5px;
+    /* background-color: yellow; */
+}
+nav>.add_to_cart>i{
+    font-size: 30px;
+    margin: auto;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+}
+.container{
+    display: flex;
+    height: 90%;
+    width: 100%;
+    justify-content: space-around;
+    align-items: center;
+    /* background-color: red; */
+}
+.container>.left{
+    /* border: 2px solid black; */
+    width: 40%;
+    height: 60%;
+    background-color: transparent;
+    border-radius: 10%;
+    /* filter: blur(30x ); */
+    box-shadow: 10px 10px 5cqmin rgba(10, 25, 4, 0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.container>.left>h1{
+    font-size: 30px;
+    font-weight: 600;
+    color: rgb(0, 0, 0);
+    text-transform: capitalize;
+}
+.container>.left>h4{
+    font-size: 20px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color: rgb(0, 0, 0);
+}
+.container>.right{
+    /* border: 2px solid black; */
+    /* position: absolute; */
+    height: 92%;
+    width: 40%;
+    border-radius: 10%;
+    overflow: hidden;
+    display: flex;
+    background-color: transparent;
+    /* filter: blur(30x ); */
+    box-shadow: 10px 10px 5cqmin rgba(10, 25, 4, 0.1);
+    backdrop-filter: blur(10px);
+}
+@keyframes slide{
+    0%{
+        transform: translateX(0%);
+    }
+    25%{
+        transform: translateX(0);
+    }
+    30%{
+        transform: translateX(-100%);
+    }
+    50%{
+        transform: translateX(-100%);
+    }
+    55%{
+        transform: translateX(-200%);
+    }
+    75%{
+        transform: translateX(-200%);
+    }
+    80%{
+        transform: translateX(-300%);
+    }
+    100%{
+        transform: translateX(-300%);}
+}
+    .container>.right>img{
+        width: 100%;
+        animation: slide 10s infinite;
+    
+    
+}
+    </style>
+</head>
+<body>
+   <div class="body">
+    <div class="main">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/v1490679227/ngf90lt1u5afpclv0kau.png" alt=" img not found">
+            </div>
+            <div class="list" >
+                <ul>
+                    <li><a href="{% url 'veg' %}">Veg</a></li>
+                    <li><a href="{% url 'nonveg' %}">Nonveg</a></li>
+                    <li><a href="{% url 'drinks' %}">Drinks</a></li>
+                </ul>
+            </div>
+            <div class="add_to_cart"><a href="addtocart.html">
+                <i class="fa-solid fa-bowl-food"></i>
+            </a>
+            </div>
+        </nav>
+        <div class="container">
+            <div class="left">
+                <h1>Welcome foodie 👅</h1>
+                <h4>Order your favourite food from the great Heaven</h4>
+            
+            </div>
+            <div class="right">
+                <img src="https://static.vecteezy.com/system/resources/previews/047/657/624/non_2x/chicken-biryani-with-basmati-rice-isolated-on-transparant-background-png.png" alt="Biriyani">
+                <img src="https://freshoneed.com/cdn/shop/files/Paneer_tikka.png?v=1718110155&width=1200" alt="Paneer_tikka">
+                <img src="https://static.vecteezy.com/system/resources/previews/045/354/834/non_2x/elegant-indian-presentation-isolated-chicken-tikka-masala-on-transparent-background-png.png" alt="Tandoori">
+                <img src="https://static.vecteezy.com/system/resources/previews/054/237/298/non_2x/grilled-chicken-breast-with-salad-free-png.png" alt="grilled-chicken-breast-with-salad-free-png">
+            </div>
+        </div>
+        </div>
+    </div>
+   </div>
+
+
+<script></script>
+</body>
+</html>
